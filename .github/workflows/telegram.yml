@@ -1,0 +1,20 @@
+name: Telegram Notification
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Telegram Message
+        uses: appleboy/telegram-action@master
+        with:
+          to: ${{ secrets.TELEGRAM_CHAT_ID }}
+          token: ${{ secrets.TELEGRAM_TOKEN }}
+          message: |
+            🚀 [${{ github.repository }}] 새로운 업데이트가 반영되었습니다!
+            - 작업자: ${{ github.actor }}
+            - 브랜치: ${{ github.ref_name }}
+            - 커밋 내용: ${{ github.event.head_commit.message }}
