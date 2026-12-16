@@ -1,0 +1,20 @@
+name: Daily Telegram Reminder
+
+on:
+  schedule:
+    # UTC 23:00 = 한국 시간(KST) 매일 오전 08:00
+    - cron: '0 23 * * *'
+  workflow_dispatch: # Actions 탭에서 수동으로 즉시 테스트할 수 있게 해주는 옵션
+
+jobs:
+  send-reminder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Daily Message
+        uses: appleboy/telegram-action@master
+        with:
+          to: ${{ secrets.TELEGRAM_CHAT_ID }}
+          token: ${{ secrets.TELEGRAM_TOKEN }}
+          message: |
+            ☀️ 좋은 아침입니다! (오전 8시 정기 알림)
+            오늘 하루도 힘차게 시작해 보세요!
